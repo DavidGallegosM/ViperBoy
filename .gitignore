@@ -1,0 +1,19 @@
+# MacOs
+.DS_Store
+
+#PyCharm
+.idea/
+
+# Python
+__pycache__/
+.Python
+.python-version
+env/
+venv/
+.venv/
+
+# Roms
+roms
+*.gb
+*.gbc
+*.rom
