@@ -106,6 +106,56 @@ class CPU:
             print("NOP")
             self.cycles += 4
 
+        elif opcode == 0x01:
+            #LD BC, n
+            value = self.memory.read_byte(self.PC)
+            self.PC += 1
+            self.BC = value
+            print(f"LD DC, {self.BC:02x}")
+            self.cycles += 12
+
+
+        elif opcode == 0x04:
+            # INC B
+            old = self.B
+            self.B = (self.B + 1) & 0xFF
+            self.set_flag_z(self.B == 0)
+            self.set_flag_n(False)
+            self.set_flag_h((old & 0xF) + 1 > 0xF)
+            print(f"INC B -> {self.B:02X}")
+            self.cycles += 4
+
+        elif opcode == 0x05:
+            # DEC B
+            old = self.B
+            self.B = (self.B - 1) & 0xFF
+            self.set_flag_z(self.B == 0)
+            self.set_flag_n(True)
+            self.set_flag_h((old & 0x0F) == 0)
+            print(f"DEC B -> {self.B:02X}")
+            self.cycles += 4
+
+        elif opcode == 0x0C:
+            # INC C
+            old = self.C
+            self.C = (self.C + 1) & 0xFF
+            self.set_flag_z(self.C == 0)
+            self.set_flag_n(False)
+            self.set_flag_h((old & 0xF) + 1 > 0xF)
+            print(f"INC C -> {self.C:02X}")
+            print(f"INC C -> {self.C:02X}")
+            self.cycles += 4
+
+        elif opcode == 0x0D:
+            # DEC C
+            old = self.D
+            self.D = (self.D + 1) & 0xFF
+            self.set_flag_z(self.D == 0)
+            self.set_flag_n(False)
+            self.set_flag_h((old & 0xF0) == 0)
+            print(f"INC D -> {self.D:02X}")
+            self.cycles += 4
+
         elif opcode == 0x3E:
             # LD A, n (carga inmediato en A)
             value = self.memory.read_byte(self.PC)
@@ -151,15 +201,6 @@ class CPU:
             print(f"INC A -> {self.A:02X}")
             self.cycles += 4
 
-        elif opcode == 0x04:
-            # INC B
-            old = self.B
-            self.B = (self.B + 1) & 0xFF
-            self.set_flag_z(self.B == 0)
-            self.set_flag_n(False)
-            self.set_flag_h((old & 0xF) + 1 > 0xF)
-            print(f"INC B -> {self.B:02X}")
-            self.cycles += 4
 
     def print_state(self):
         """Muestra los registros y flags actuales."""
